@@ -7,15 +7,15 @@
     body.dark-mode [data-bg='card'] { background: #2d2d2d !important; }
     body.dark-mode [data-text='primary'] { color: #fff !important; }
     body.dark-mode [data-text='secondary'] { color: #ccc !important; }
-    body.dark-mode .table { color: #fff !important; }
+    body.dark-mode .table { color: #000 !important; }
     body.dark-mode .table thead { background-color: #1e3a8a !important; color: #fff !important; }
 
     /* Light mode text colors - only when dark mode is NOT active */
     body:not(.dark-mode) [data-text='primary'] { color: #333 !important; }
     body:not(.dark-mode) [data-text='secondary'] { color: #666 !important; }
     body.dark-mode [data-border='card'] { border-color: #404040 !important; }
-    body.dark-mode .table { color: #e0e0e0 !important; }
-    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #e0e0e0 !important; }
+    body.dark-mode .table { color: #000 !important; }
+    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #fff !important; }
     body.dark-mode .table tbody tr { border-bottom-color: #404040 !important; }
     body.dark-mode .table-striped tbody tr:nth-of-type(odd) { background-color: #2d2d2d !important; }
     body.dark-mode .form-control { background-color: #3d3d3d !important; color: #e0e0e0 !important; border-color: #505050 !important; }
@@ -31,7 +31,7 @@
     }
 
     body.dark-mode table tbody td {
-        color: #fff !important;
+        color: #000 !important;
         border-color: #404040 !important;
     }
 
@@ -66,13 +66,26 @@
         border-color: #2d5eca !important;
     }
 
+    /* Ensure all text in table is visible in light mode */
+    body:not(.dark-mode) table tbody td {
+        color: #000 !important;
+    }
+
+    body:not(.dark-mode) table tbody td strong {
+        color: #000 !important;
+    }
+
+    body:not(.dark-mode) table tbody td small {
+        color: #333 !important;
+    }
+
     /* Ensure all text in table is visible in dark mode */
     body.dark-mode table tbody td strong {
-        color: #fff !important;
+        color: #000 !important;
     }
 
     body.dark-mode table tbody td small {
-        color: #ccc !important;
+        color: #333 !important;
     }
 
     body.dark-mode .btn-outline-primary {

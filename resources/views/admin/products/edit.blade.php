@@ -4,16 +4,26 @@
 @section('content')
 <div style="padding: 20px; max-width: 600px; margin: 0 auto;">
     <style>
-        body.dark-mode [data-form='container'] { background: #2d2d2d; }
+        body.dark-mode [data-form='container'] { background: #2d2d2d !important; border: 1px solid #555 !important; }
         body.dark-mode [data-form='container'] input,
-        body.dark-mode [data-form='container'] select {
+        body.dark-mode [data-form='container'] select,
+        body.dark-mode [data-form='container'] textarea {
             background: #404040 !important;
             color: #e0e0e0 !important;
             border-color: #555 !important;
         }
-        body.dark-mode [data-form='container'] label { color: #e0e0e0; }
+        body.dark-mode [data-form='container'] label { color: #e0e0e0 !important; }
+        body.dark-mode [data-form='container'] input::placeholder,
+        body.dark-mode [data-form='container'] textarea::placeholder { color: #9aa0a6 !important; }
+        body.dark-mode [data-form='container'] small { color: #b0b0b0 !important; }
+
+        /* Back/Muted buttons in dark mode */
+        body.dark-mode .btn-back,
+        body.dark-mode .btn-muted { background: #3a3a3a !important; color: #fff !important; border: 1px solid #555 !important; }
+        body.dark-mode .btn-back:hover,
+        body.dark-mode .btn-muted:hover { background: #4a4a4a !important; }
     </style>
-    <a href="{{ route('admin.products.index') }}" style="background: #f0f0f0; color: #333; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 20px; transition: background 0.3s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f0f0f0'">
+    <a href="{{ route('admin.products.index') }}" class="btn-back" style="background: #f0f0f0; color: #333; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 20px; transition: background 0.3s;" onmouseover="this.style.background = document.body.classList.contains('dark-mode') ? '#4a4a4a' : '#e0e0e0'" onmouseout="this.style.background = document.body.classList.contains('dark-mode') ? '#3a3a3a' : '#f0f0f0'">
         <i class="fas fa-arrow-left me-2"></i>Kembali
     </a>
 
@@ -92,7 +102,7 @@
                     <button type="submit" style="background: #007bff; color: white; padding: 10px 25px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#0056b3'" onmouseout="this.style.background='#007bff'">
                         <i class="fas fa-save me-2"></i>Simpan
                     </button>
-                    <a href="{{ route('admin.products.index') }}" style="background: #f0f0f0; color: #333; padding: 10px 25px; border: none; border-radius: 6px; font-weight: 600; text-decoration: none; transition: background 0.3s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f0f0f0'">
+                    <a href="{{ route('admin.products.index') }}" class="btn-muted" style="background: #f0f0f0; color: #333; padding: 10px 25px; border: none; border-radius: 6px; font-weight: 600; text-decoration: none; transition: background 0.3s;" onmouseover="this.style.background = document.body.classList.contains('dark-mode') ? '#4a4a4a' : '#e0e0e0'" onmouseout="this.style.background = document.body.classList.contains('dark-mode') ? '#3a3a3a' : '#f0f0f0'">
                         <i class="fas fa-times me-2"></i>Batal
                     </a>
                 </div>

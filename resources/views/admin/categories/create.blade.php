@@ -7,7 +7,10 @@
 
         <!-- Back Button -->
         <a href="{{ route('admin.categories.index') }}"
-           style="display: inline-block; color: #007bff; text-decoration: none; font-weight: 500; margin-bottom: 20px;">
+           class="btn-back"
+           style="display: inline-block; background: #f0f0f0; color: #333; text-decoration: none; font-weight: 600; margin-bottom: 20px; padding: 10px 20px; border-radius: 6px; transition: background 0.2s;"
+           onmouseover="this.style.background = document.body.classList.contains('dark-mode') ? '#4a4a4a' : '#e0e0e0'"
+           onmouseout="this.style.background = document.body.classList.contains('dark-mode') ? '#3a3a3a' : '#f0f0f0'">
             <i class="fas fa-arrow-left" style="margin-right: 6px;"></i>Kembali
         </a>
 
@@ -60,10 +63,11 @@
                                 style="flex: 1; padding: 12px 20px; background: #007bff; color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: all 0.2s ease;">
                             <i class="fas fa-save" style="margin-right: 6px;"></i>Simpan
                         </button>
-                        <a href="{{ route('admin.categories.index') }}"
-                           style="flex: 1; padding: 12px 20px; background: #f0f0f0; color: #333; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;"
-                           onmouseover="this.style.background='#e0e0e0';"
-                           onmouseout="this.style.background='#f0f0f0';">
+                                <a href="{{ route('admin.categories.index') }}"
+                                    class="btn-muted"
+                                    style="flex: 1; padding: 12px 20px; background: #f0f0f0; color: #333; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;"
+                                    onmouseover="this.style.background = document.body.classList.contains('dark-mode') ? '#4a4a4a' : '#e0e0e0'"
+                                    onmouseout="this.style.background = document.body.classList.contains('dark-mode') ? '#3a3a3a' : '#f0f0f0'">
                             <i class="fas fa-times" style="margin-right: 6px;"></i>Batal
                         </a>
                     </div>
@@ -78,6 +82,9 @@
     body.dark-mode div[style*="background: white"] {
         background: #2d2d2d !important;
     }
+
+    /* Page background override */
+    body.dark-mode [style*="background: #f5f5f5"] { background: #1a1a1a !important; }
 
     body.dark-mode input[style*="border: 1px solid"] {
         background: #3a3a3a !important;
@@ -96,5 +103,34 @@
     body.dark-mode small[style*="color: #666"] {
         color: #b0b0b0 !important;
     }
+
+    /* Back/Cancel buttons in dark mode */
+    body.dark-mode .btn-back,
+    body.dark-mode .btn-muted {
+        background: #3a3a3a !important;
+        color: #fff !important;
+        border: 1px solid #555 !important;
+    }
+    body.dark-mode .btn-back:hover,
+    body.dark-mode .btn-muted:hover { background: #4a4a4a !important; }
+
+    /* Explicit light mode defaults to ensure proper reset */
+    body:not(.dark-mode) .btn-back,
+    body:not(.dark-mode) .btn-muted {
+        background: #f0f0f0 !important;
+        color: #333 !important;
+        border: 1px solid #e6e6e6 !important;
+    }
+    body:not(.dark-mode) .btn-back:hover,
+    body:not(.dark-mode) .btn-muted:hover { background: #e0e0e0 !important; }
+
+    body:not(.dark-mode) input[style*="border: 1px solid"] {
+        background: #ffffff !important;
+        color: #333 !important;
+        border-color: #ddd !important;
+    }
+    body:not(.dark-mode) input[style*="border: 1px solid"]::placeholder { color: #999 !important; }
+    body:not(.dark-mode) label[style*="color: #333"] { color: #333 !important; }
+    body:not(.dark-mode) small[style*="color: #666"] { color: #666 !important; }
 </style>
 @endsection
