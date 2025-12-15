@@ -2,6 +2,41 @@
 
 @push('styles')
 <style>
+    body.dark-mode {
+        background: #1a1a1a !important;
+    }
+
+    body.dark-mode .register-container {
+        background: #1a1a1a !important;
+    }
+
+    body.dark-mode .register-card {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode .form-control-modern {
+        background: #3a3a3a !important;
+        border-color: #404040 !important;
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .form-control-modern::placeholder {
+        color: #999 !important;
+    }
+
+    body.dark-mode .form-label {
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .input-icon i {
+        color: #999 !important;
+    }
+
+    body.dark-mode .login-link {
+        color: #e0e0e0 !important;
+    }
+
     .register-container {
         min-height: 80vh;
         display: flex;
@@ -41,6 +76,8 @@
         padding: 15px 20px;
         font-size: 1rem;
         transition: all 0.3s ease;
+        background: white;
+        color: #333;
     }
 
     .form-control-modern:focus {

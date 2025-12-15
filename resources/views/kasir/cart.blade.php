@@ -2,12 +2,186 @@
 @section('title', 'Keranjang Belanja • POS Kasir')
 
 @section('content')
+<style>
+    body.dark-mode [data-section='cart'] {
+        background: #2d2d2d !important;
+    }
+
+    body.dark-mode [data-section='header'] {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode [data-text='primary'] {
+        color: #fff !important;
+    }
+
+    body.dark-mode [data-text='secondary'] {
+        color: #ccc !important;
+    }
+
+    body.dark-mode table {
+        background: #2d2d2d !important;
+    }
+
+    body.dark-mode table tbody td,
+    body.dark-mode table tbody tr {
+        color: #fff !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode table thead {
+        background: #007bff !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode table tbody tr {
+        border-color: #404040 !important;
+        background: #2d2d2d !important;
+    }
+
+    body.dark-mode table tbody tr:hover {
+        background: #383838 !important;
+    }
+
+    body.dark-mode table td {
+        color: #e0e0e0 !important;
+    }
+
+    /* Main background */
+    body.dark-mode div[style*="background: #f5f5f5"] {
+        background: #1a1a1a !important;
+    }
+
+    /* Summary section */
+    body.dark-mode div[style*="background: white"] {
+        background: #2d2d2d !important;
+    }
+
+    body.dark-mode div[style*="background: white"] p,
+    body.dark-mode div[style*="background: white"] h3,
+    body.dark-mode div[style*="background: white"] small {
+        color: #fff !important;
+    }
+
+    body.dark-mode div[style*="background: white"] h6 {
+        color: #fff !important;
+    }
+
+    /* Empty cart section */
+    body.dark-mode i.fa-shopping-cart {
+        color: #555 !important;
+    }
+
+    /* Kembali button */
+    body.dark-mode a[style*="background: #f8f9fa"] {
+        background: #3a3a3a !important;
+        border-color: #555 !important;
+        color: #fff !important;
+    }
+
+    /* Kosongkan button */
+    body.dark-mode button[style*="border: 1px solid #dc3545"] {
+        background: #2d2d2d !important;
+        border-color: #dc3545 !important;
+        color: #dc3545 !important;
+    }
+
+    /* Light mode text colors */
+    body:not(.dark-mode) [data-text='primary'] {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) [data-text='secondary'] {
+        color: #666 !important;
+    }
+
+    body:not(.dark-mode) div[style*="background: white"] p {
+        color: #666 !important;
+    }
+
+    body:not(.dark-mode) div[style*="background: white"] h3 {
+        color: #28a745 !important;
+    }
+
+    body:not(.dark-mode) div[style*="background: white"] small {
+        color: #999 !important;
+    }
+
+    body:not(.dark-mode) div[style*="background: white"] h6 {
+        color: #333 !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .checkout-container > div {
+            max-width: 100% !important;
+        }
+
+        div[data-section="header"] > div {
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+        div[data-section="header"] h2 {
+            font-size: 1.3rem !important;
+        }
+
+        div[data-section="header"] a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        /* Table responsive */
+        table {
+            font-size: 0.85rem !important;
+        }
+
+        table th,
+        table td {
+            padding: 10px 8px !important;
+        }
+
+        table td:first-child img,
+        table td:first-child div[style*="width: 60px"] {
+            width: 50px !important;
+            height: 50px !important;
+        }
+
+        table td:first-child h6 {
+            font-size: 0.85rem !important;
+        }
+
+        /* Summary section */
+        div[style*="background: white"] > div:last-child {
+            flex-direction: column !important;
+        }
+
+        div[style*="background: white"] > div:last-child > div:last-child {
+            width: 100% !important;
+            flex-direction: column !important;
+        }
+
+        div[style*="background: white"] button,
+        div[style*="background: white"] a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        table th:nth-child(2),
+        table td:nth-child(2) {
+            display: none !important;
+        }
+    }
+</style>
 <div style="background: #f5f5f5; min-height: 100vh; padding: 20px;">
     <div style="max-width: 1200px; margin: 0 auto;">
         <!-- Header -->
-        <div style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <div data-section="header" style="background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid transparent;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h2 style="margin: 0; font-weight: 700; color: #333; font-size: 1.5rem;">
+                <h2 data-text="primary" style="margin: 0; font-weight: 700; color: #333; font-size: 1.5rem;">
                     <i class="fas fa-shopping-cart" style="margin-right: 8px; color: #007bff;"></i>Keranjang Belanja
                 </h2>
                 <a href="{{ route('kasir.pos.index') }}" style="background: #f8f9fa; border: 1px solid #ddd; color: #333; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 500;">
@@ -18,7 +192,7 @@
 
         @if(session('cart'))
             <!-- Cart Table -->
-            <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px;">
+            <div data-section="cart" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px;">
                 <div style="overflow-x: auto;">
                     <table style="width: 100%; border-collapse: collapse;">
                         <thead>

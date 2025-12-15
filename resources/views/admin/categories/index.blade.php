@@ -2,7 +2,66 @@
 @section('title', 'Kelola Kategori')
 
 @section('content')
-<div style="background: #f5f5f5; min-height: 100vh; padding: 20px;">
+<style>
+    body.dark-mode [data-bg='main'] { background: #1a1a1a !important; }
+    body.dark-mode [data-bg='card'] { background: #2d2d2d !important; }
+    body.dark-mode [data-text='primary'] { color: #fff !important; }
+    body.dark-mode [data-text='secondary'] { color: #ccc !important; }
+    body.dark-mode table tbody td { color: #fff !important; }
+    body.dark-mode table tbody tr { border-bottom-color: #404040 !important; }
+
+    /* Light mode text colors - only when dark mode is NOT active */
+    body:not(.dark-mode) [data-text='primary'] { color: #333 !important; }
+    body:not(.dark-mode) [data-text='secondary'] { color: #666 !important; }
+    body.dark-mode table thead { background: #1e3a8a !important; }
+    body.dark-mode table tbody tr { border-bottom-color: #404040 !important; }
+    body.dark-mode table tbody td { color: #e0e0e0 !important; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        div[data-bg='card'] > div {
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+        div[data-bg='card'] h2 {
+            font-size: 1.3rem !important;
+        }
+
+        div[data-bg='card'] a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        table {
+            font-size: 0.85rem !important;
+        }
+
+        table th,
+        table td {
+            padding: 10px 8px !important;
+        }
+
+        table th:nth-child(2),
+        table td:nth-child(2) {
+            display: none !important;
+        }
+
+        table td:last-child {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 5px !important;
+        }
+
+        table td:last-child a,
+        table td:last-child form button {
+            width: 100% !important;
+            font-size: 0.8rem !important;
+            padding: 6px 10px !important;
+        }
+    }
+</style>
+<div data-bg="main" style="background: #f5f5f5; min-height: 100vh; padding: 20px;">
     <div style="max-width: 1200px; margin: 0 auto;">
 
         <!-- Back Button -->
@@ -11,13 +70,13 @@
         </a>
 
         <!-- Header -->
-        <div style="background: white; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <div data-bg="card" style="background: white; border-radius: 8px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <h2 style="margin: 0 0 6px 0; font-weight: 700; color: #333; font-size: 1.5rem;">
+                    <h2 data-text="primary" style="margin: 0 0 6px 0; font-weight: 700; color: #333; font-size: 1.5rem;">
                         <i class="fas fa-list" style="margin-right: 8px; color: #007bff;"></i>Kelola Kategori
                     </h2>
-                    <p style="margin: 0; color: #666; font-size: 0.9rem;">Manajemen kategori produk</p>
+                    <p data-text="secondary" style="margin: 0; color: #666; font-size: 0.9rem;">Manajemen kategori produk</p>
                 </div>
                 <a href="{{ route('admin.categories.create') }}" style="background: #007bff; color: white; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: pointer; display: inline-block;">
                     <i class="fas fa-plus-circle" style="margin-right: 6px;"></i>Tambah Kategori
@@ -39,7 +98,7 @@
         @endif
 
         <!-- Table Card -->
-        <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <div data-bg="card" style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
             <div style="overflow-x: auto;">
                 <table style="width: 100%; border-collapse: collapse;">
                     <thead>

@@ -3,6 +3,92 @@
 
 @push('styles')
 <style>
+    body.dark-mode [data-bg='main'] { background: #1a1a1a !important; }
+    body.dark-mode [data-bg='card'] { background: #2d2d2d !important; }
+    body.dark-mode [data-text='primary'] { color: #fff !important; }
+    body.dark-mode [data-text='secondary'] { color: #ccc !important; }
+    body.dark-mode .table { color: #fff !important; }
+    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #fff !important; }
+
+    /* Light mode text colors - only when dark mode is NOT active */
+    body:not(.dark-mode) [data-text='primary'] { color: #333 !important; }
+    body:not(.dark-mode) [data-text='secondary'] { color: #666 !important; }
+    body.dark-mode [data-border='card'] { border-color: #404040 !important; }
+    body.dark-mode .table { color: #e0e0e0 !important; }
+    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #e0e0e0 !important; }
+    body.dark-mode .table tbody tr { border-bottom-color: #404040 !important; }
+    body.dark-mode .table-striped tbody tr:nth-of-type(odd) { background-color: #2d2d2d !important; }
+    body.dark-mode .form-control { background-color: #3d3d3d !important; color: #e0e0e0 !important; border-color: #505050 !important; }
+    body.dark-mode .form-control::placeholder { color: #8d8d8d !important; }
+    body.dark-mode .stats-card { background: #1e3a8a !important; border-color: #2d5eca !important; }
+    body.dark-mode .btn-outline-secondary { color: #e0e0e0 !important; border-color: #505050 !important; }
+    body.dark-mode .btn-outline-secondary:hover { background-color: #3d3d3d !important; color: #e0e0e0 !important; }
+
+    /* Table dark mode */
+    body.dark-mode table tbody tr {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode table tbody td {
+        color: #fff !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode table tbody tr:hover {
+        background: #383838 !important;
+    }
+
+    body.dark-mode table tbody tr.table-primary {
+        background: #1e3a8a !important;
+    }
+
+    body.dark-mode .table-primary {
+        background: #1e3a8a !important;
+    }
+
+    body.dark-mode .text-success {
+        color: #28a745 !important;
+    }
+
+    body.dark-mode .text-muted {
+        color: #ccc !important;
+    }
+
+    body.dark-mode .table-card {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode .table thead.table-primary th {
+        background: #1e3a8a !important;
+        color: #fff !important;
+        border-color: #2d5eca !important;
+    }
+
+    /* Ensure all text in table is visible in dark mode */
+    body.dark-mode table tbody td strong {
+        color: #fff !important;
+    }
+
+    body.dark-mode table tbody td small {
+        color: #ccc !important;
+    }
+
+    body.dark-mode .btn-outline-primary {
+        color: #007bff !important;
+        border-color: #0056b3 !important;
+    }
+
+    body.dark-mode .btn-outline-primary:hover {
+        background: #0056b3 !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode i {
+        color: inherit !important;
+    }
+
     .filter-card {
         background: white;
         border-radius: 12px;
@@ -35,33 +121,88 @@
         font-weight: 600;
         transition: all 0.2s ease;
     }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-header > div {
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+        .page-header h2 {
+            font-size: 1.3rem !important;
+        }
+
+        .page-header a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        /* Filter form */
+        .filter-card .row {
+            flex-direction: column !important;
+        }
+
+        .filter-card .col-md-3,
+        .filter-card .col-md-4 {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin-bottom: 15px !important;
+        }
+
+        .btn-export {
+            width: 100% !important;
+        }
+
+        /* Summary card */
+        .stats-card h2 {
+            font-size: 1.5rem !important;
+        }
+
+        /* Table */
+        table {
+            font-size: 0.85rem !important;
+        }
+
+        table th,
+        table td {
+            padding: 10px 8px !important;
+        }
+
+        table th:nth-child(3),
+        table td:nth-child(3),
+        table th:nth-child(4),
+        table td:nth-child(4) {
+            display: none !important;
+        }
+    }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-4 py-4">
+<div data-bg="main" class="container-fluid px-4 py-4" style="background: #f5f5f5; min-height: 100vh;">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary mb-3">
                 <i class="fas fa-arrow-left me-2"></i>Kembali
             </a>
-            <h2 class="fw-bold mb-2" style="color: #2d3748;">
+            <h2 data-text="primary" class="fw-bold mb-2" style="color: #2d3748;">
                 <i class="fas fa-chart-bar me-2" style="color: #007bff;"></i>Laporan Penjualan
             </h2>
-            <p class="text-muted mb-0">Laporan transaksi dan penjualan</p>
+            <p data-text="secondary" class="text-muted mb-0">Laporan transaksi dan penjualan</p>
         </div>
     </div>
 
     <!-- Filter -->
-    <div class="filter-card">
-        <h5 class="fw-bold mb-3">Filter Laporan</h5>
+    <div data-bg="card" class="filter-card">
+        <h5 data-text="primary" class="fw-bold mb-3">Filter Laporan</h5>
         <form method="GET" action="{{ route('admin.reports.index') }}" class="row g-3">
             <div class="col-md-4">
-                <label class="form-label fw-semibold">Tanggal Mulai</label>
+                <label data-text="primary" class="form-label fw-semibold">Tanggal Mulai</label>
                 <input type="date" name="start_date" class="form-control" value="{{ $startDate }}">
             </div>
             <div class="col-md-4">
-                <label class="form-label fw-semibold">Tanggal Akhir</label>
+                <label data-text="primary" class="form-label fw-semibold">Tanggal Akhir</label>
                 <input type="date" name="end_date" class="form-control" value="{{ $endDate }}">
             </div>
             <div class="col-md-4 d-flex align-items-end">
@@ -117,7 +258,7 @@
     </div>
 
     <!-- Tabel Transaksi -->
-    <div class="table-card">
+    <div data-bg="card" class="table-card">
         <div class="table-responsive">
             <table class="table table-striped mb-0">
                 <thead class="table-primary">

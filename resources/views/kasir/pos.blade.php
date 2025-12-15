@@ -2,6 +2,245 @@
 @section('title', 'POS Kasir • ' . auth()->user()->name)
 
 @section('content')
+<style>
+    /* Dark Mode Styles */
+    body.dark-mode [data-section='pos'] {
+        background: #1a1a1a !important;
+    }
+
+    body.dark-mode [data-section='header'],
+    body.dark-mode [data-section='search'] {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode [data-section='header'] h3,
+    body.dark-mode [data-section='header'] p {
+        color: #fff !important;
+    }
+
+    body.dark-mode [data-section='search'] input {
+        background: #3a3a3a !important;
+        border-color: #404040 !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode [data-section='search'] input::placeholder {
+        color: #999 !important;
+    }
+
+    body.dark-mode .product-item {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode .product-item h6 {
+        color: #fff !important;
+    }
+
+    body.dark-mode .product-item p {
+        color: #fff !important;
+    }
+
+    body.dark-mode .product-item span {
+        color: #fff !important;
+    }
+
+    body.dark-mode .product-item span[style*="background: #e3f2fd"] {
+        background: #1976d2 !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode .product-item span[style*="background: #f0f0f0"] {
+        background: #555 !important;
+        color: #fff !important;
+    }
+
+    /* Header badges */
+    body.dark-mode [data-section='header'] span[style*="background: #e8f4f8"] {
+        background: #3a3a3a !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode [data-section='header'] a[style*="background: #f8f9fa"] {
+        background: #3a3a3a !important;
+        border-color: #555 !important;
+        color: #fff !important;
+    }
+
+    /* Footer section */
+    body.dark-mode div[style*="box-shadow: 0 -2px 8px"] {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode div[style*="box-shadow: 0 -2px 8px"] p,
+    body.dark-mode div[style*="box-shadow: 0 -2px 8px"] h1,
+    body.dark-mode div[style*="box-shadow: 0 -2px 8px"] small {
+        color: #fff !important;
+    }
+
+    /* Modal dark mode */
+    body.dark-mode .modal-dialog > div {
+        background: #2d2d2d !important;
+    }
+
+    body.dark-mode .modal-dialog h5 {
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog div[style*="text-align: center"] p {
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog h1 {
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog div[style*="background: #e8f4f8"] {
+        background: #3a3a3a !important;
+        border-color: #555 !important;
+    }
+
+    body.dark-mode .modal-dialog div[style*="background: #e8f4f8"] span {
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog div[style*="background: #e8f4f8"] strong {
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog button[style*="background: #f0f0f0"] {
+        background: #3a3a3a !important;
+        color: #fff !important;
+    }
+
+    body.dark-mode .modal-dialog div[style*="border-top: 1px solid"] {
+        border-color: #404040 !important;
+    }
+
+    /* Light Mode Styles - when dark mode is OFF */
+    body:not(.dark-mode) [data-section='header'] h3,
+    body:not(.dark-mode) [data-section='header'] p {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) [data-section='search'] input {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) .product-item h6 {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) .product-item p {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) .product-item span {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) .product-item span[style*="background: #e3f2fd"] {
+        color: #1976d2 !important;
+    }
+
+    body:not(.dark-mode) .product-item span[style*="background: #f0f0f0"] {
+        color: #666 !important;
+    }
+
+    body:not(.dark-mode) [data-section='header'] span[style*="background: #e8f4f8"] {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) [data-section='header'] a[style*="background: #f8f9fa"] {
+        color: #333 !important;
+    }
+
+    body:not(.dark-mode) div[style*="box-shadow: 0 -2px 8px"] p {
+        color: #666 !important;
+    }
+
+    body:not(.dark-mode) div[style*="box-shadow: 0 -2px 8px"] small {
+        color: #999 !important;
+    }
+
+    /* Light mode modal */
+    body:not(.dark-mode) .modal-dialog div[style*="text-align: center"] p {
+        color: #666 !important;
+    }
+
+    body:not(.dark-mode) .modal-dialog h1 {
+        color: #007bff !important;
+    }
+
+    body:not(.dark-mode) .modal-dialog div[style*="background: #e8f4f8"] span {
+        color: #01579b !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        [data-section='header'] > div > div {
+            flex-direction: column !important;
+            gap: 15px !important;
+        }
+
+        [data-section='header'] h3 {
+            font-size: 1.2rem !important;
+        }
+
+        [data-section='header'] > div > div > div:last-child {
+            width: 100% !important;
+            flex-direction: column !important;
+        }
+
+        [data-section='header'] span[style*="background: #e8f4f8"],
+        [data-section='header'] a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        /* Product grid mobile */
+        #productGrid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 10px !important;
+        }
+
+        .product-item h6 {
+            font-size: 0.75rem !important;
+            height: 35px !important;
+        }
+
+        .product-item p {
+            font-size: 0.9rem !important;
+        }
+
+        /* Footer mobile */
+        div[style*="box-shadow: 0 -2px 8px"] > div > div {
+            grid-template-columns: 1fr !important;
+            gap: 15px !important;
+        }
+
+        div[style*="box-shadow: 0 -2px 8px"] h1 {
+            font-size: 1.5rem !important;
+        }
+
+        div[style*="box-shadow: 0 -2px 8px"] > div > div > div:last-child {
+            flex-direction: column !important;
+        }
+
+        div[style*="box-shadow: 0 -2px 8px"] a {
+            width: 100% !important;
+            text-align: center !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #productGrid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+</style>
 <!-- Initialize Global Variables -->
 <script>
     let currentProductId = 0;
@@ -56,17 +295,17 @@
     }
 </script>
 
-<div style="display: flex; flex-direction: column; min-height: 100vh; background: #f5f5f5;">
+<div data-section="pos" style="display: flex; flex-direction: column; min-height: 100vh; background: #f5f5f5;">
 
     <!-- HEADER -->
-    <div style="background: white; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 20px; border-bottom: 1px solid #e0e0e0;">
+    <div data-section="header" style="background: white; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); padding: 20px; border-bottom: 1px solid #e0e0e0;">
         <div style="max-width: 100%; margin: 0 auto; padding: 0 20px;">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
-                    <h3 style="margin-bottom: 4px; font-weight: 700; color: #333; font-size: 1.5rem;">
+                    <h3 data-text="primary" style="margin-bottom: 4px; font-weight: 700; color: #333; font-size: 1.5rem;">
                         <i class="fas fa-cash-register" style="margin-right: 8px; color: #007bff;"></i>POS KASIR
                     </h3>
-                    <p style="margin-bottom: 0; color: #666; font-size: 0.85rem;"><i class="fas fa-clock" style="margin-right: 6px;"></i>{{ now()->format('d M Y, H:i') }}</p>
+                    <p data-text="primary" style="margin-bottom: 0; color: #666; font-size: 0.85rem;"><i class="fas fa-clock" style="margin-right: 6px;"></i>{{ now()->format('d M Y, H:i') }}</p>
                 </div>
                 <div style="display: flex; gap: 15px; align-items: center;">
                     <span style="background: #e8f4f8; color: #333; padding: 8px 16px; border-radius: 6px; font-weight: 500; font-size: 0.9rem;">
@@ -89,7 +328,7 @@
     </div>
 
     <!-- SEARCH BAR -->
-    <div style="background: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); position: sticky; top: 0; z-index: 100; padding: 15px 20px; border-bottom: 1px solid #e0e0e0;">
+    <div data-section="search" style="background: white; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); position: sticky; top: 0; z-index: 100; padding: 15px 20px; border-bottom: 1px solid #e0e0e0;">
         <div style="max-width: 100%; margin: 0 auto; padding: 0 20px;">
             <div style="border: 1px solid #ddd; border-radius: 6px; overflow: hidden; background: white;">
                 <div style="display: flex; align-items: center; padding: 0 15px;">
@@ -107,8 +346,8 @@
         <div style="max-width: 100%; margin: 0 auto; padding: 0 20px;">
             <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 15px;" id="productGrid">
                 @foreach($products as $p)
-                <div class="product-item" style="position: relative;">
-                    <div style="background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e0e0e0; cursor: pointer; height: 100%; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); transition: all 0.2s ease;"
+                <div class="product-item" style="position: relative; background: white; border: 1px solid #e0e0e0;">
+                    <div style="border-radius: 8px; overflow: hidden; cursor: pointer; height: 100%; display: flex; flex-direction: column; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); transition: all 0.2s ease;"
                          onclick="showQtyModal({{ $p->id }}, '{{ addslashes($p->name) }}', {{ $p->price }}, {{ $p->stock }})"
                          onmouseover="this.style.boxShadow='0 4px 12px rgba(0, 0, 0, 0.15)'; this.style.transform='translateY(-2px)';"
                          onmouseout="this.style.boxShadow='0 1px 3px rgba(0, 0, 0, 0.08)'; this.style.transform='translateY(0)';">
@@ -243,34 +482,8 @@
     </div>
 </div>
 
-<!-- Dark Mode Styles -->
+<!-- Modal Button Fix -->
 <style>
-    body.dark-mode {
-        background: #1a1a1a !important;
-    }
-
-    body.dark-mode div[style*="background: white"] {
-        background: #2d2d2d !important;
-        color: #e0e0e0 !important;
-    }
-
-    body.dark-mode h3,
-    body.dark-mode h6,
-    body.dark-mode p[style*="color: #333"] {
-        color: #e0e0e0 !important;
-    }
-
-    body.dark-mode input {
-        background: #3a3a3a !important;
-        color: #e0e0e0 !important;
-        border-color: #555 !important;
-    }
-
-    body.dark-mode input::placeholder {
-        color: #999 !important;
-    }
-
-    /* Modal Button Fix */
     .modal-dialog button {
         pointer-events: auto !important;
     }

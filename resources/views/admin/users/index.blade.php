@@ -3,6 +3,21 @@
 
 @push('styles')
 <style>
+    body.dark-mode [data-bg='main'] { background: #1a1a1a !important; }
+    body.dark-mode [data-bg='card'] { background: #2d2d2d !important; }
+    body.dark-mode [data-text='primary'] { color: #fff !important; }
+    body.dark-mode [data-text='secondary'] { color: #ccc !important; }
+    body.dark-mode .table { color: #fff !important; }
+    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #fff !important; }
+
+    /* Light mode text colors - only when dark mode is NOT active */
+    body:not(.dark-mode) [data-text='primary'] { color: #333 !important; }
+    body:not(.dark-mode) [data-text='secondary'] { color: #666 !important; }
+    body.dark-mode .table { color: #e0e0e0 !important; }
+    body.dark-mode .table thead { background-color: #1e3a8a !important; color: #e0e0e0 !important; }
+    body.dark-mode .table tbody tr { border-bottom-color: #404040 !important; }
+    body.dark-mode .table-striped tbody tr:nth-of-type(odd) { background-color: #2d2d2d !important; }
+
     .page-header {
         background: white;
         border-radius: 12px;
@@ -34,21 +49,65 @@
         background: #0056b3;
         color: white;
     }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .page-header > div {
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+
+        .page-header h2 {
+            font-size: 1.3rem !important;
+        }
+
+        .btn-add {
+            width: 100% !important;
+            text-align: center !important;
+        }
+
+        table {
+            font-size: 0.85rem !important;
+        }
+
+        table th,
+        table td {
+            padding: 10px 8px !important;
+        }
+
+        table th:nth-child(2),
+        table td:nth-child(2) {
+            display: none !important;
+        }
+
+        table td:last-child {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 5px !important;
+        }
+
+        table td:last-child a,
+        table td:last-child form button {
+            width: 100% !important;
+            font-size: 0.8rem !important;
+            padding: 6px 10px !important;
+        }
+    }
 </style>
 @endpush
 
 @section('content')
-<div class="container-fluid px-4 py-4">
-    <div class="page-header">
+<div data-bg="main" class="container-fluid px-4 py-4" style="background: #f5f5f5; min-height: 100vh;">
+    <div data-bg="card" class="page-header">
         <div class="d-flex justify-content-between align-items-center">
             <div>
                 <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary mb-3">
                     <i class="fas fa-arrow-left me-2"></i>Kembali
                 </a>
-                <h2 class="mb-2 fw-bold" style="color: #2d3748;">
+                <h2 data-text="primary" class="mb-2 fw-bold" style="color: #2d3748;">
                     <i class="fas fa-users me-2" style="color: #007bff;"></i>Kelola User
                 </h2>
-                <p class="text-muted mb-0">Manajemen user & kasir</p>
+                <p data-text="secondary" class="text-muted mb-0">Manajemen user & kasir</p>
             </div>
             <a href="{{ route('admin.users.create') }}" class="btn-add">
                 <i class="fas fa-plus-circle me-2"></i>Tambah User
@@ -63,7 +122,7 @@
         </div>
     @endif
 
-    <div class="card users-card">
+    <div data-bg="card" class="card users-card">
         <div class="card-body p-0">
             <div class="table-responsive">
                 <table class="table table-striped mb-0">

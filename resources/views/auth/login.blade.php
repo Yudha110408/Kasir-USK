@@ -2,6 +2,49 @@
 
 @push('styles')
 <style>
+    body.dark-mode {
+        background: #1a1a1a !important;
+    }
+
+    body.dark-mode .login-container {
+        background: #1a1a1a !important;
+    }
+
+    body.dark-mode .login-card {
+        background: #2d2d2d !important;
+        border-color: #404040 !important;
+    }
+
+    body.dark-mode .form-control-modern {
+        background: #3a3a3a !important;
+        border-color: #404040 !important;
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .form-control-modern::placeholder {
+        color: #999 !important;
+    }
+
+    body.dark-mode .form-label {
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .form-check-label {
+        color: #e0e0e0 !important;
+    }
+
+    body.dark-mode .input-icon i {
+        color: #999 !important;
+    }
+
+    body.dark-mode .text-muted {
+        color: #b0b0b0 !important;
+    }
+
+    body.dark-mode .register-link {
+        color: #e0e0e0 !important;
+    }
+
     .login-container {
         min-height: 80vh;
         display: flex;
@@ -43,6 +86,8 @@
         padding: 12px 15px;
         font-size: 1rem;
         transition: all 0.2s ease;
+        background: white;
+        color: #333;
     }
 
     .form-control-modern:focus {
