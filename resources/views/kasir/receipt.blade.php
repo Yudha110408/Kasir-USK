@@ -116,7 +116,7 @@
         <div class="header">
             <div class="store-name">SATURN MART</div>
             <div class="store-info">
-                Jl. Saturnus Sono No. 123<br>
+                Jl. Saturnus Sono No.123<br>
                 Telp: 0812-3456-7890
             </div>
         </div>

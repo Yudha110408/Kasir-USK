@@ -143,7 +143,7 @@
     }
 </style>
 <div class="checkout-container container py-5">
-    <a href="{{ route('kasir.pos.cart') }}" style="background: #f0f0f0; color: #333; padding: 10px 20px; border: none; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 20px; transition: background 0.3s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f0f0f0'">
+    <a href="{{ route('kasir.pos.index') }}" style="background: #f0f0f0; color: #333; padding: 10px 20px; border: none; border-radius: 6px; text-decoration: none; font-weight: 600; display: inline-block; margin-bottom: 20px; transition: background 0.3s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f0f0f0'">
         <i class="fas fa-arrow-left me-2"></i>Kembali
     </a>
     <h2>Pembayaran</h2>
@@ -173,8 +173,10 @@
                         @csrf
                         <div class="mb-3">
                             <label class="form-label">Uang Dibayar</label>
-                            <input type="number" name="paid_amount" class="form-control form-control-lg text-end"
-                                   required min="{{ $total }}" value="{{ $total }}">
+                            <input type="text" id="paid_display" class="form-control form-control-lg text-end"
+                                   required value="{{ number_format($total, 0, ',', '.') }}"
+                                   oninput="formatNumber(this)" autocomplete="off">
+                            <input type="hidden" name="paid_amount" id="paid_amount" value="{{ $total }}">
                         </div>
                         <button type="submit" class="btn btn-success btn-lg w-100">
                             BAYAR & CETAK STRUK
@@ -185,5 +187,32 @@
         </div>
     </div>
 </div>
+
+<script>
+function formatNumber(input) {
+    // Remove all non-digit characters
+    let value = input.value.replace(/\D/g, '');
+
+    // Format with dots as thousand separator
+    let formatted = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    // Update display input
+    input.value = formatted;
+
+    // Update hidden input with raw number
+    document.getElementById('paid_amount').value = value;
+}
+
+// Validate before submit
+document.querySelector('form').addEventListener('submit', function(e) {
+    const paidAmount = parseInt(document.getElementById('paid_amount').value) || 0;
+    const total = {{ $total }};
+
+    if (paidAmount < total) {
+        e.preventDefault();
+        alert('Uang tidak cukup! Kurang Rp ' + (total - paidAmount).toLocaleString('id-ID'));
+    }
+});
+</script>
 @endsection
 

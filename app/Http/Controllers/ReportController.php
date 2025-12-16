@@ -16,12 +16,18 @@ class ReportController extends Controller
 
         $query = Transaction::query();
 
-        if ($startDate) {
-            $query->whereDate('transaction_date', '>=', $startDate);
-        }
+        // Jika hanya start_date yang diisi, tampilkan transaksi pada tanggal itu saja
+        if ($startDate && !$endDate) {
+            $query->whereDate('transaction_date', '=', $startDate);
+        } else {
+            // Jika keduanya diisi atau hanya end_date, gunakan range filter
+            if ($startDate) {
+                $query->whereDate('transaction_date', '>=', $startDate);
+            }
 
-        if ($endDate) {
-            $query->whereDate('transaction_date', '<=', $endDate);
+            if ($endDate) {
+                $query->whereDate('transaction_date', '<=', $endDate);
+            }
         }
 
         $transactions = $query->with('items', 'user')->latest()->get();
@@ -37,12 +43,17 @@ class ReportController extends Controller
 
         $query = Transaction::query();
 
-        if ($startDate) {
-            $query->whereDate('transaction_date', '>=', $startDate);
-        }
+        // Jika hanya start_date yang diisi, tampilkan transaksi pada tanggal itu saja
+        if ($startDate && !$endDate) {
+            $query->whereDate('transaction_date', '=', $startDate);
+        } else {
+            if ($startDate) {
+                $query->whereDate('transaction_date', '>=', $startDate);
+            }
 
-        if ($endDate) {
-            $query->whereDate('transaction_date', '<=', $endDate);
+            if ($endDate) {
+                $query->whereDate('transaction_date', '<=', $endDate);
+            }
         }
 
         $transactions = $query->with('items', 'user')->latest()->get();
@@ -57,12 +68,17 @@ class ReportController extends Controller
 
         $query = Transaction::query();
 
-        if ($startDate) {
-            $query->whereDate('transaction_date', '>=', $startDate);
-        }
+        // Jika hanya start_date yang diisi, tampilkan transaksi pada tanggal itu saja
+        if ($startDate && !$endDate) {
+            $query->whereDate('transaction_date', '=', $startDate);
+        } else {
+            if ($startDate) {
+                $query->whereDate('transaction_date', '>=', $startDate);
+            }
 
-        if ($endDate) {
-            $query->whereDate('transaction_date', '<=', $endDate);
+            if ($endDate) {
+                $query->whereDate('transaction_date', '<=', $endDate);
+            }
         }
 
         $transactions = $query->with('items', 'user')->latest()->get();

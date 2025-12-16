@@ -282,7 +282,7 @@
                         <th>Kasir</th>
                         <th>Items</th>
                         <th>Total</th>
-                        <th>Aksi</th>
+                        <!-- <th>Aksi</th> -->
                     </tr>
                 </thead>
                 <tbody>
@@ -295,9 +295,9 @@
                         <td>{{ $trx->items->count() }} item</td>
                         <td class="fw-bold text-success">Rp {{ number_format($trx->total_amount) }}</td>
                         <td>
-                            <a href="{{ route('admin.transactions.receipt', $trx) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <!-- <a href="{{ route('admin.transactions.receipt', $trx) }}" target="_blank" class="btn btn-sm btn-outline-primary">
                                 <i class="fas fa-receipt"></i> Struk
-                            </a>
+                            </a> -->
                         </td>
                     </tr>
                     @empty

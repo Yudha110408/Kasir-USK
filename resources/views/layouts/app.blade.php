@@ -464,6 +464,61 @@
                 localStorage.setItem('darkMode', 'disabled');
             }
         });
+
+        // Smart Auto Refresh Feature
+        (function() {
+            // Halaman yang TIDAK perlu auto refresh sama sekali
+            const excludedPages = ['checkout', 'receipt', 'edit', 'create', 'pos'];
+            const currentUrl = window.location.href.toLowerCase();
+
+            // Cek apakah halaman saat ini ada di daftar pengecualian
+            const isExcluded = excludedPages.some(page => currentUrl.includes(page));
+
+            if (isExcluded) return; // Skip jika halaman dikecualikan
+
+            // Cek apakah ada input yang sedang aktif/fokus
+            let isUserTyping = false;
+
+            document.addEventListener('focusin', function(e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+                    isUserTyping = true;
+                }
+            });
+
+            document.addEventListener('focusout', function(e) {
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') {
+                    isUserTyping = false;
+                }
+            });
+
+            // Silent refresh menggunakan fetch untuk update konten
+            async function silentRefresh() {
+                if (isUserTyping) return;
+
+                try {
+                    const response = await fetch(window.location.href);
+                    const html = await response.text();
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+
+                    // Update hanya bagian konten utama
+                    const newContent = doc.querySelector('.container');
+                    const currentContent = document.querySelector('.container');
+
+                    if (newContent && currentContent) {
+                        // Bandingkan konten, update hanya jika berbeda
+                        if (newContent.innerHTML !== currentContent.innerHTML) {
+                            currentContent.innerHTML = newContent.innerHTML;
+                        }
+                    }
+                } catch (error) {
+                    console.log('Silent refresh skipped:', error.message);
+                }
+            }
+
+            // Auto refresh setiap 10 detik dengan silent refresh
+            setInterval(silentRefresh, 10000);
+        })();
     </script>
 
     @stack('scripts')

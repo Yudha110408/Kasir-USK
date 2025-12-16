@@ -70,6 +70,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/pos/products/search', [ProductController::class, 'search'])->name('pos.products.search');
         Route::post('/pos/scan', [TransactionController::class, 'scanBarcode'])->name('pos.scan');
         Route::post('/pos/add', [TransactionController::class, 'addToCart'])->name('pos.add');
+        Route::post('/pos/update', [TransactionController::class, 'updateCart'])->name('pos.update');
         Route::post('/pos/remove', [TransactionController::class, 'removeFromCart'])->name('pos.remove');
         Route::post('/pos/clear', [TransactionController::class, 'clearCart'])->name('pos.clear');
         Route::post('/pos/checkout', [TransactionController::class, 'checkout'])->name('pos.checkout');
@@ -77,5 +78,9 @@ Route::middleware('auth')->group(function () {
         // History
         Route::get('/history', [TransactionController::class, 'history'])->name('history');
         Route::get('/receipt/{transaction}', [TransactionController::class, 'receipt'])->name('receipt');
+
+        // API untuk real-time updates
+        Route::get('/api/products', [TransactionController::class, 'getProductsData'])->name('api.products');
+        Route::get('/api/cart', [TransactionController::class, 'getCartData'])->name('api.cart');
     });
 });

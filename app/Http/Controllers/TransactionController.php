@@ -76,6 +76,39 @@ class TransactionController extends Controller
         return response()->json(['success' => true]);
     }
 
+    public function updateCart(Request $request)
+    {
+        $request->validate([
+            'product_id' => 'required|exists:products,id',
+            'change'     => 'required|integer'
+        ]);
+
+        $product = Product::findOrFail($request->product_id);
+        $cart = session('cart', []);
+
+        if (!isset($cart[$product->id])) {
+            return response()->json(['error' => 'Item tidak ada di keranjang'], 400);
+        }
+
+        $newQty = $cart[$product->id]['quantity'] + $request->change;
+
+        if ($newQty <= 0) {
+            unset($cart[$product->id]);
+        } elseif ($newQty > $product->stock) {
+            return response()->json(['error' => "Stok tidak cukup! Tersisa {$product->stock}"], 400);
+        } else {
+            $cart[$product->id]['quantity'] = $newQty;
+        }
+
+        session(['cart' => $cart]);
+
+        return response()->json([
+            'success' => true,
+            'total'   => $this->calculateTotal($cart),
+            'count'   => count($cart)
+        ]);
+    }
+
     public function clearCart()
     {
         session()->forget('cart');
@@ -153,5 +186,36 @@ class TransactionController extends Controller
     private function calculateTotal($cart)
     {
         return collect($cart)->sum(fn($i) => $i['price'] * $i['quantity']);
+    }
+
+    // API untuk real-time updates
+    public function getProductsData()
+    {
+        $products = Product::with('category')->latest()->get()->map(function($p) {
+            return [
+                'id' => $p->id,
+                'name' => $p->name,
+                'price' => $p->price,
+                'stock' => $p->stock,
+                'image' => $p->image ? asset('storage/'.$p->image) : null,
+                'category_id' => $p->category_id,
+                'category_name' => $p->category ? $p->category->name : null,
+            ];
+        });
+
+        return response()->json(['products' => $products]);
+    }
+
+    public function getCartData()
+    {
+        $cart = session('cart', []);
+        $total = $this->calculateTotal($cart);
+
+        return response()->json([
+            'cart' => $cart,
+            'total' => $total,
+            'count' => count($cart),
+            'formatted_total' => 'Rp ' . number_format($total, 0, ',', '.')
+        ]);
     }
 }
