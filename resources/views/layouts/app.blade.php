@@ -394,9 +394,9 @@
 </head>
 <body>
     <!-- Dark Mode Toggle Button -->
-    <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+    <!-- <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
         <i class="fas fa-moon" id="darkModeIcon"></i>
-    </button>
+    </button> -->
 
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container">
